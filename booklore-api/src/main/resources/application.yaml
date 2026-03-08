@@ -79,8 +79,9 @@ spring:
     virtual:
       enabled: true
   flyway:
-    enabled: true
-    locations: classpath:db/migration
+    enabled: false   # Legacy catch-up handled by DatabaseMigrationConfig
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
 
 springdoc:
   api-docs:

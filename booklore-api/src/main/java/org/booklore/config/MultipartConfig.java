@@ -13,7 +13,7 @@ public class MultipartConfig {
     /**
      * Provides a MultipartConfigElement with a generous default max upload size.
      * The actual user-configured limit from app_settings is enforced at the service layer.
-     * This bean is created during servlet container initialization (before Flyway migrations run),
+     * This bean is created during servlet container initialization (before Liquibase migrations run),
      * so it must NOT query the database.
      */
     @Bean
