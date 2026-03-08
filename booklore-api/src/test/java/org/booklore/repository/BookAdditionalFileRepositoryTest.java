@@ -48,10 +48,9 @@ class BookAdditionalFileRepositoryTest {
         registry.add("spring.datasource.username", mariaDB::getUsername);
         registry.add("spring.datasource.password", mariaDB::getPassword);
         registry.add("spring.datasource.driver-class-name", mariaDB::getDriverClassName);
-        registry.add("spring.jpa.hibernate.ddl-auto", () -> "none");
-        registry.add("spring.flyway.enabled", () -> "true");
-        registry.add("spring.flyway.clean-disabled", () -> "false");
-        registry.add("spring.flyway.baseline-on-migrate", () -> "true");
+        registry.add("spring.jpa.hibernate.ddl-auto", () -> "create-drop");
+        registry.add("spring.flyway.enabled", () -> "false");
+        registry.add("spring.liquibase.enabled", () -> "false");
     }
 
     @Autowired

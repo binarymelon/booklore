@@ -38,6 +38,7 @@ import static org.mockito.Mockito.mock;
 @Transactional
 @TestPropertySource(properties = {
         "spring.flyway.enabled=false",
+        "spring.liquibase.enabled=false",
         "spring.jpa.hibernate.ddl-auto=create-drop",
         "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
         "spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect",
@@ -58,12 +59,6 @@ class BookRuleEvaluatorServiceIntegrationTest {
 
     @TestConfiguration
     static class TestConfig {
-        @Bean("flyway")
-        @Primary
-        public org.flywaydb.core.Flyway flyway() {
-            return mock(org.flywaydb.core.Flyway.class);
-        }
-
         @Bean
         @Primary
         public TaskCronService taskCronService() {
